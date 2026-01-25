@@ -11,3 +11,14 @@
     width: 100px;
     height: 100px;
 }
+
+.info {
+    display: flex;
+    flex-direction: row;
+    gap: 50px;
+}
+.toggleButton{
+    margin: 20px;
+    width: fit-content;
+    height: fit-content;
+}

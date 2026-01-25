@@ -38,15 +38,6 @@ function Grid({ X, squares, onPlay }) {
         {squares.map((square, index) => (
           <Square value={square} onSquareClick={() => handleClick(index)} />
         ))}
-        {/*     <Square value={squares[0]} onSquareClick={() => handleClick(0)} />
-        <Square value={squares[1]} onSquareClick={() => handleClick(1)} />
-        <Square value={squares[2]} onSquareClick={() => handleClick(2)} />
-        <Square value={squares[3]} onSquareClick={() => handleClick(3)} />
-        <Square value={squares[4]} onSquareClick={() => handleClick(4)} />
-        <Square value={squares[5]} onSquareClick={() => handleClick(5)} />
-        <Square value={squares[6]} onSquareClick={() => handleClick(6)} />
-        <Square value={squares[7]} onSquareClick={() => handleClick(7)} />
-        <Square value={squares[8]} onSquareClick={() => handleClick(8)} /> */}
       </div>
     </>
   );
@@ -73,6 +64,7 @@ function calculateWinner(squares) {
 }
 
 export default function Game() {
+  const [isAscending, setIsAscending] = useState(true);
   const [history, setHistory] = useState([Array(9).fill(null)]);
   const [curMove, setCurMove] = useState(0);
   const X = curMove % 2 === 0;
@@ -88,6 +80,10 @@ export default function Game() {
     setCurMove(nextMove);
   }
 
+  function onToggleButtonClick() {
+    setIsAscending(!isAscending);
+  }
+
   const moves = history.map((squares, move) => {
     let description;
     if (move > 0) {
@@ -97,13 +93,13 @@ export default function Game() {
       description = "Go to game start";
     }
     return (
-      <li key={move}>
+      <ul key={move}>
         {move === history.length - 1 ? (
           <a>You are at the move {move}</a>
         ) : (
           <button onClick={() => jumpTo(move)}>{description}</button>
         )}
-      </li>
+      </ul>
     );
   });
 
@@ -114,6 +110,9 @@ export default function Game() {
       </div>
       <div className="info">
         <ol>{moves}</ol>
+        <button className="toggleButton" onClick="onToggleButtonClick">
+          Toggle
+        </button>
       </div>
     </>
   );
