@@ -86,6 +86,7 @@ export default function Game() {
 
   const moves = history.map((squares, move) => {
     let description;
+    if (isAscending){
     if (move > 0) {
       description = "Go to move: " + move;
       description = `Go to move: ${move}`;
@@ -101,7 +102,28 @@ export default function Game() {
         )}
       </ul>
     );
-  });
+  }
+  else {
+    const re_move = history.length-move-1;
+
+    if (re_move > 0) {
+      
+      description = `Go to move: ${re_move}`;
+    } else {
+      description = "Go to game start";
+    }
+    return (
+      <ul key={move}>
+        {move === 0? (
+          <a>You are at the move {re_move}</a>
+        ) : (
+          <button onClick={() => jumpTo(re_move)}>{description}</button>
+        )}
+      </ul>
+    );
+  }
+
+});
 
   return (
     <>
@@ -110,10 +132,10 @@ export default function Game() {
       </div>
       <div className="info">
         <ol>{moves}</ol>
-        <button className="toggleButton" onClick="onToggleButtonClick">
+        <button className="toggleButton" onClick={onToggleButtonClick}>
           Toggle
         </button>
       </div>
     </>
   );
-}
+ }
