@@ -1,8 +1,8 @@
 import "./App.css";
-import Grid from "./components/Grid.js";
+import Game from "./components/Game.js";
 
 function App() {
-  return <Grid />;
+  return <Game />;
 }
 
 export default App;

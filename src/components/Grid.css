@@ -22,3 +22,14 @@
     width: fit-content;
     height: fit-content;
 }
+
+.highlighted{
+    background-color: yellow;
+}
+.won {
+    background-color: rgb(7, 215, 7);
+}
+
+.highlighted-purple {
+    background-color: blueviolet;
+}
